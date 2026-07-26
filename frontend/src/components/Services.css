@@ -1,103 +1,330 @@
-.services-section {
-  padding: 20px 0 40px;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  text-align: center;
+/* Services Overlapping Sticky Cards Section */
+
+.services-overlapping-section {
+  position: relative;
+  padding: 70px 0 140px;
+  background-color: var(--bg-color, #0f1117);
+  color: var(--text-color, #ffffff);
 }
 
-.services-intro {
-  max-width: 800px;
+/* Header & Intro */
+.services-header {
+  text-align: center;
+  max-width: 900px;
   margin: 0 auto 60px;
 }
 
-.services-intro h2 {
+.services-eyebrow {
+  display: inline-block;
   font-family: 'Salsa', cursive;
-  font-size: 40px;
-  margin-bottom: 20px;
+  font-size: 14px;
+  letter-spacing: 3px;
   color: #F9C62C;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  background: rgba(249, 198, 44, 0.1);
+  padding: 5px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(249, 198, 44, 0.3);
 }
 
-.services-intro p {
+.services-header h2 {
+  font-family: 'Salsa', cursive;
+  font-size: 46px;
+  margin-bottom: 16px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ffffff 40%, #F9C62C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.services-header p {
   font-family: 'Sahitya', serif;
   font-size: 20px;
   line-height: 1.6;
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 50px;
+.services-overlapping-section .page-container {
+  max-width: 1440px;
 }
 
-.service-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 7px;
-  padding: 30px;
-  transition: transform 0.3s ease, background 0.3s ease;
-  border: 1px solid rgba(249, 198, 44, 0.1);
-}
-
-.service-card:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #F9C62C;
-}
-
-.service-image {
+/* Overlapping Cards Stack Container - EXPANDED WIDTH */
+.services-cards-stack-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
   width: 100%;
-  height: 200px;
-  margin-bottom: 20px;
-  overflow: hidden;
-  border-radius: 7px;
+  margin: 0 auto;
+  padding-bottom: 60px;
 }
 
-.service-image img {
+/* Individual Card Sticky Wrappers - FASTER SINGLE-SCROLL TRANSITION */
+.service-card-wrapper {
+  position: sticky;
+  margin-bottom: 220px; /* Snappy 1-scroll pass transition between cards */
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), 
+              opacity 0.15s ease, 
+              filter 0.15s ease, 
+              border-color 0.4s ease, 
+              box-shadow 0.4s ease;
+}
+
+.service-card-wrapper:last-child {
+  margin-bottom: 220px;
+}
+
+/* Sticky Pin Offsets & Z-Indexes */
+.sticky-card-1 {
+  top: 85px;
+  z-index: 1;
+}
+
+.sticky-card-2 {
+  top: 105px;
+  z-index: 2;
+}
+
+.sticky-card-3 {
+  top: 125px;
+  z-index: 3;
+}
+
+/* Inside Card Design - EXPANDED PADDING & LAYOUT */
+.service-card-inner {
+  background: linear-gradient(135deg, rgba(22, 26, 36, 0.97), rgba(12, 14, 20, 0.99));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(249, 198, 44, 0.35);
+  border-radius: 24px;
+  padding: 48px 60px;
+  box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.6), 0 25px 65px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card-wrapper:hover .service-card-inner {
+  border-color: rgba(249, 198, 44, 0.7);
+  box-shadow: 0 -15px 45px rgba(0, 0, 0, 0.7), 0 30px 75px rgba(0, 0, 0, 0.95), 0 0 30px rgba(249, 198, 44, 0.15);
+}
+
+/* Card Content Grid */
+.card-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  width: 100%;
+  align-items: center;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #F9C62C;
+  background: rgba(249, 198, 44, 0.12);
+  padding: 4px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(249, 198, 44, 0.3);
+  margin-bottom: 14px;
+}
+
+.card-text h3 {
+  font-family: 'Salsa', cursive;
+  font-size: 34px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-family: 'Sahitya', serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 22px;
+}
+
+/* Features List */
+.card-features {
+  margin-bottom: 26px;
+}
+
+.card-features h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #F9C62C;
+  margin-bottom: 12px;
+}
+
+.card-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+}
+
+.card-features li {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feature-icon {
+  font-size: 13px;
+  color: #F9C62C;
+}
+
+/* Action Buttons */
+.card-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.card-btn-primary {
+  background: linear-gradient(135deg, #F9C62C, #d4a319);
+  color: #0f1117;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-family: 'Salsa', cursive;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(249, 198, 44, 0.25);
+}
+
+.card-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(249, 198, 44, 0.45);
+  color: #000000;
+}
+
+.card-btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-family: 'Salsa', cursive;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.card-btn-secondary:hover {
+  border-color: #F9C62C;
+  color: #F9C62C;
+  background: rgba(249, 198, 44, 0.08);
+}
+
+/* Card Image Area */
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+.card-image-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.service-card:hover .service-image img {
-  transform: scale(1.1);
+.service-card-wrapper:hover .card-image-wrap img {
+  transform: scale(1.07);
 }
 
-.service-card h3 {
+.card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(15, 17, 23, 0.75) 100%);
+  pointer-events: none;
+}
+
+.card-number-large {
+  position: absolute;
+  bottom: -15px;
+  right: 15px;
+  font-size: 115px;
   font-family: 'Salsa', cursive;
-  font-size: 24px;
-  color: #F9C62C;
-  margin-bottom: 15px;
+  font-weight: bold;
+  color: rgba(249, 198, 44, 0.2);
+  pointer-events: none;
+  line-height: 1;
 }
 
-.service-card p {
-  font-family: 'Sahitya', serif;
-  font-size: 16px;
-  line-height: 1.5;
-  opacity: 0.8;
-}
-
+/* Responsive Media Queries */
 @media (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .card-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  
+  .card-text h3 {
+    font-size: 28px;
+  }
+
+  .card-features ul {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  .services-section {
-    padding: 60px 20px;
-  }
-  
-  .services-grid {
-    grid-template-columns: 1fr;
+  .services-overlapping-section {
+    padding: 50px 0;
   }
 
-  .services-intro h2 {
+  .service-card-wrapper {
+    position: relative;
+    top: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    margin-bottom: 30px;
+  }
+
+  .service-card-inner {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  .card-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .card-image-wrap {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .services-header h2 {
     font-size: 32px;
   }
-  
-  .services-intro p {
-    font-size: 18px;
+
+  .services-header p {
+    font-size: 16px;
   }
 }
+
+
+

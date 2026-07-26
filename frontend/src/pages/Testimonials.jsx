@@ -48,7 +48,7 @@ const Testimonials = () => {
       {/* Hero */}
       <section className="testimonials-hero" style={{ backgroundImage: `url("${testimonialBg}")` }}>
         <div className="testimonials-hero-overlay">
-          <h1>What Our Clients Say</h1>
+          <h1>What Our Customers Say</h1>
           <p>Real feedback from the people we've had the privilege of serving.</p>
         </div>
       </section>

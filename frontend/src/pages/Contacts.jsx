@@ -51,21 +51,28 @@ const Contacts = () => {
               <span className="contact-info-icon">📍</span>
               <div>
                 <strong>Address</strong>
-                <p>Olabode Ayoola street, Mowe, Ogun State</p>
+                <p>Ajenifuja Street, Oshodi, Lagos State</p>
               </div>
             </div>
             <div className="contact-info-item">
               <span className="contact-info-icon">📞</span>
               <div>
                 <strong>Phone</strong>
-                <p>+234 812 742 1866</p>
+                <p>0903 642 2522</p>
               </div>
             </div>
             <div className="contact-info-item">
               <span className="contact-info-icon">✉️</span>
               <div>
                 <strong>Email</strong>
-                <p>hello@delightway.com</p>
+                <p>delightwayelectrical@gmail.com</p>
+              </div>
+            </div>
+            <div className="contact-info-item">
+              <span className="contact-info-icon">📜</span>
+              <div>
+                <strong>CAC Reg. No.</strong>
+                <p>8572345</p>
               </div>
             </div>
             <div className="contact-info-item">

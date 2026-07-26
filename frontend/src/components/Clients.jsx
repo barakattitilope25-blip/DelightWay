@@ -10,15 +10,22 @@ const Clients = () => {
     { name: 'Airline', logo: airlineLogo },
     { name: 'Ariel', logo: arielLogo },
     { name: 'Carvix', logo: carvixLogo },
-    { name: 'Super System', logo: superSystemLogo }
+    { name: 'Super System', logo: superSystemLogo },
   ];
+
+  // Duplicate the list so the marquee loops seamlessly
+  const marqueeItems = [...clientsList, ...clientsList];
 
   return (
     <section className="clients-section">
       <div className="page-container">
         <h2 className="section-title">Our Clients</h2>
-        <div className="clients-grid">
-          {clientsList.map((client, index) => (
+      </div>
+
+      {/* Marquee wrapper */}
+      <div className="clients-marquee">
+        <div className="clients-track">
+          {marqueeItems.map((client, index) => (
             <div key={index} className="client-item">
               <img src={client.logo} alt={client.name} title={client.name} />
             </div>

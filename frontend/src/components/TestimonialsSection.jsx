@@ -29,7 +29,7 @@ const TestimonialsSection = () => {
   return (
     <section className="testimonials-section">
       <div className="page-container">
-        <h2 className="section-title">Testimonial</h2>
+        <h2 className="section-title">What Our Customers Say</h2>
         <div className="testimonials-content">
           <div className="testimonials-grid">
             {testimonials.map((t, index) => (

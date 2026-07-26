@@ -1,19 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import './Navbar.css';
-import logo from '../assets/img/fulllogo 1.png'; // Updated path to the logo image
+import logo from '../assets/img/fulllogo 1.png';
 
 const Navbar = () => {
   const { isDarkMode, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
-    { name: 'Testimonials', path: '/testimonials' },
-    { name: 'Gallery', path: '/gallery' },
+    { name: 'What our customers say', path: '/testimonials' },
+    { name: 'Projects', path: '/gallery' },
     { name: 'Contacts', path: '/contacts' },
     { name: 'Book Consultation', path: '/book-consultation' }
   ];
@@ -21,7 +34,7 @@ const Navbar = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <nav className="top-bar">
+    <nav className={`top-bar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
         <Link to="/" className="logo-container" onClick={() => setIsMenuOpen(false)}>
           <img src={logo} alt="De-lightway Electrical" className="nav-logo" />

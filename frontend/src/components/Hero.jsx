@@ -1,10 +1,41 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Hero.css';
-import heroBg from '../assets/img/Rectangle 2.png';
+
+// Import carousel images
+import imgA from '../assets/img/A.jpg';
+import imgB from '../assets/img/B.jpg';
+import imgG from '../assets/img/G.jpg';
+import imgH from '../assets/img/H.jpg';
+import imgJ from '../assets/img/J.jpg';
+import imgK from '../assets/img/K.jpg';
+import imgL from '../assets/img/L.jpg';
+
+const images = [imgA, imgB, imgG, imgH, imgJ, imgK, imgL];
 
 const Hero = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 3500); // Change image every 3.5 seconds
+
+    return () => clearInterval(interval);
+  }, [currentIndex]); // Resets timer on manual click
+
+  const nextSlide = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+  };
+
   return (
-    <section className="hero" style={{ backgroundImage: `url("${heroBg}")` }}>
+    <section className="hero">
+      {images.map((img, index) => (
+        <div
+          key={index}
+          className={`hero-bg ${index === currentIndex ? 'active' : ''}`}
+          style={{ backgroundImage: `url("${img}")` }}
+        />
+      ))}
       <div className="hero-overlay">
         <div className="hero-content">
           <h1>Powering Innovation.<br />Brightening Spaces.</h1>
@@ -15,6 +46,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
+      <button className="carousel-control next" onClick={nextSlide} aria-label="Next image">&#10095;</button>
     </section>
   );
 };
