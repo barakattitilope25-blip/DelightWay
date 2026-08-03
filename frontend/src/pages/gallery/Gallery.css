@@ -1,0 +1,139 @@
+.gallery-page {
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  min-height: 80vh;
+}
+
+.gallery-header {
+  padding: 70px 20px 30px;
+  text-align: center;
+  margin-top: -80px;
+  padding-top: 150px;
+}
+
+.gallery-header h1 {
+  font-family: 'Salsa', cursive;
+  font-size: 48px;
+  color: #F9C62C;
+  margin-bottom: 12px;
+}
+
+.gallery-header p {
+  font-family: 'Sahitya', serif;
+  font-size: 18px;
+  opacity: 0.75;
+}
+
+.gallery-grid-section {
+  padding: 20px 0 80px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-container {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-container:hover {
+  transform: translateY(-8px);
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+.gallery-container:hover .gallery-item {
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.gallery-item.main-item {
+  height: 350px;
+}
+
+.gallery-item.main-item img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(16, 32, 48, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: 'Sahitya', serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  transform: translateY(0);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Lightbox styles removed - now only used in GalleryDetail component */
+
+@media (max-width: 768px) {
+  .gallery-grid { 
+    grid-template-columns: 1fr; 
+    gap: 30px;
+  }
+  .gallery-header h1 { font-size: 34px; }
+  
+  .gallery-item.main-item {
+    height: 280px;
+  }
+  
+  .gallery-item.main-item img {
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { 
+    gap: 20px; 
+  }
+  
+  .gallery-item.main-item {
+    height: 250px;
+  }
+  
+  .gallery-item.main-item img {
+    height: 250px;
+  }
+  
+  .gallery-overlay h3 {
+    font-size: 20px;
+  }
+  
+  .gallery-overlay p {
+    font-size: 14px;
+  }
+}

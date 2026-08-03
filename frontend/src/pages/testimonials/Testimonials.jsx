@@ -1,6 +1,6 @@
 import React from 'react';
 import './Testimonials.css';
-import testimonialBg from '../assets/img/Testimonialss.png';
+import testimonialBg from '../../assets/img/Testimonialss.png';
 
 const Testimonials = () => {
   const testimonials = [

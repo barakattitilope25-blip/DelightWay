@@ -2,13 +2,15 @@
   height: 785px;
   width: 100%;
   max-width: 1440px;
-  margin: 0 auto;
+  margin: -100px auto 0;
+  padding-top: 100px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .hero-bg {
@@ -27,6 +29,22 @@
 
 .hero-bg.active {
   opacity: 1;
+}
+
+/* Dark gradient at the top — gives the transparent navbar text contrast */
+.hero-top-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-overlay {

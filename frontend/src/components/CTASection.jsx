@@ -10,8 +10,8 @@ const CTASection = () => {
           <div className="cta-content">
             <h2>Ready to brighten your space with De-lightway Electrical?</h2>
             <div className="cta-btns">
-              <button className="cta-btn primary">Request a Quote</button>
-              <button className="cta-btn primary">Book Consultation</button>
+              <button className="cta-btn">Request a Quote</button>
+              <button className="cta-btn">Book Consultation</button>
             </div>
           </div>
         </div>

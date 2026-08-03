@@ -36,6 +36,8 @@ const Hero = () => {
           style={{ backgroundImage: `url("${img}")` }}
         />
       ))}
+      {/* Dark top overlay — creates contrast for the transparent navbar */}
+      <div className="hero-top-shadow" />
       <div className="hero-overlay">
         <div className="hero-content">
           <h1>Powering Innovation.<br />Brightening Spaces.</h1>

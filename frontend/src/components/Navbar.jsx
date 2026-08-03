@@ -25,7 +25,6 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
-    { name: 'What our customers say', path: '/testimonials' },
     { name: 'Projects', path: '/gallery' },
     { name: 'Contacts', path: '/contacts' },
     { name: 'Book Consultation', path: '/book-consultation' }
@@ -58,11 +57,7 @@ const Navbar = () => {
               {item.name}
             </Link>
           ))}
-          <div className="nav-actions">
-            <button onClick={toggleTheme} className="theme-toggle">
-              {isDarkMode ? '🌙 Night' : '☀️ Day'}
-            </button>
-          </div>
+
         </div>
       </div>
     </nav>

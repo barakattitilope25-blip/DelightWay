@@ -5,17 +5,81 @@
   position: fixed;
   top: 0;
   left: 0;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
   z-index: 1000;
-  transition: background-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
 }
 
 .top-bar.scrolled {
-  background-color: rgba(16, 32, 48, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 25px rgba(0,0,0,0.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.10);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Dark text + hamburger when scrolled */
+.top-bar.scrolled .nav-button {
+  color: #102030;
+}
+.top-bar.scrolled .nav-button:hover {
+  background-color: #102030;
+  color: #ffffff;
+}
+.top-bar.scrolled .menu-toggle span {
+  background-color: #102030;
+}
+
+/* Slanted dark panel behind the logo when navbar is white */
+.logo-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gold glow outline layer — sits behind the dark panel */
+.top-bar.scrolled .logo-container::after {
+  content: '';
+  position: absolute;
+  top: -23px;
+  left: -123px;
+  bottom: -23px;
+  right: -83px;
+  background: linear-gradient(
+    to right,
+    rgba(249, 198, 44, 0.45) 0%,
+    rgba(249, 198, 44, 0.18) 55%,
+    rgba(249, 198, 44, 0.0) 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  z-index: -2;
+  pointer-events: none;
+  filter: blur(5px);
+  animation: logoGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoGlowPulse {
+  0%, 100% { opacity: 0.8; filter: blur(5px); }
+  50%       { opacity: 1;   filter: blur(8px); }
+}
+
+/* Glassmorphism dark panel — sits above the gold glow */
+.top-bar.scrolled .logo-container::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -120px;
+  bottom: -20px;
+  right: -80px;
+  background: linear-gradient(
+    to right,
+    rgba(10, 18, 32, 0.88) 0%,
+    rgba(16, 32, 48, 0.70) 50%,
+    rgba(16, 32, 48, 0.15) 78%,
+    rgba(16, 32, 48, 0.0) 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  z-index: -1;
+  pointer-events: none;
+  border-right: 1px solid rgba(249, 198, 44, 0.12);
 }
 
 .nav-container {
@@ -156,10 +220,11 @@
   padding: 0.5rem 0.75rem;
   font-size: 0.92rem;
   font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   cursor: pointer;
   border-radius: 7px;
   transition: all 0.3s ease;
-  text-decoration: none; /* Add this for Link components */
+  text-decoration: none;
   display: inline-block;
   white-space: nowrap;
 }
@@ -176,10 +241,11 @@
 
 .book-consultation-btn {
   background-color: #F9C62C !important;
-  color: #102030 !important; /* Ensure text is readable */
+  color: #102030 !important;
   font-weight: bold;
-  white-space: nowrap; /* Keep text on a single line */
-  padding: 0.5rem 1rem !important; /* Increased horizontal padding */
+  white-space: nowrap;
+  padding: 0.4rem 0.75rem !important;
+  font-size: 0.82rem !important;
   margin-left: 0.4rem;
 }
 

@@ -1,17 +1,17 @@
 .clients-section {
   padding: 20px 0 30px;
-  background-color: #0a1622;
-  color: var(--text-color);
+  background-color: #ffffff;
+  color: #102030;
   text-align: center;
-  border-top: 1px solid rgba(249, 198, 44, 0.05);
-  border-bottom: 1px solid rgba(249, 198, 44, 0.05);
+  border-top: 1px solid rgba(16, 32, 48, 0.08);
+  border-bottom: 1px solid rgba(16, 32, 48, 0.08);
   overflow: hidden;
 }
 
 .section-title {
   font-family: 'Salsa', cursive;
   font-size: 36px;
-  color: #F9C62C;
+  color: #102030;
   margin-bottom: 50px;
 }
 
@@ -20,19 +20,18 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  /* Fade-out masks on the edges for a polished look */
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black 10%,
-    black 90%,
+    black 8%,
+    black 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black 10%,
-    black 90%,
+    black 8%,
+    black 92%,
     transparent 100%
   );
 }
@@ -66,13 +65,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px;
+  padding: 10px;
   transition: all 0.3s ease;
   background: white;
   border-radius: 7px;
-  width: 220px;
-  min-width: 220px;
-  height: 100px;
+  width: 140px;
+  min-width: 140px;
+  height: 65px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
 }
