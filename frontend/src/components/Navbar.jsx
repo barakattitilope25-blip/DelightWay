@@ -27,7 +27,7 @@ const Navbar = () => {
     { name: 'Services', path: '/services' },
     { name: 'Projects', path: '/gallery' },
     { name: 'Contacts', path: '/contacts' },
-    { name: 'Book Consultation', path: '/book-consultation' }
+    { name: 'Book Now', path: '/book-consultation' }
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -51,7 +51,7 @@ const Navbar = () => {
             <Link 
               key={item.name} 
               to={item.path} 
-              className={`nav-button ${item.name === 'Book Consultation' ? 'book-consultation-btn' : ''}`}
+              className={`nav-button ${item.name === 'Book Now' ? 'book-consultation-btn' : ''}`}
               onClick={() => setIsMenuOpen(false)}
             >
               {item.name}
