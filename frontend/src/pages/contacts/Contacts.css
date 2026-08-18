@@ -12,14 +12,14 @@
 }
 
 .contacts-header h1 {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 48px;
   color: #F9C62C;
   margin-bottom: 12px;
 }
 
 .contacts-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   color: #4a5568;
 }
@@ -42,7 +42,7 @@
 
 .cs-eyebrow {
   display: inline-block;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -55,14 +55,14 @@
 }
 
 .cs-title {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 34px;
   color: #102030;
   margin: 8px 0 10px;
 }
 
 .cs-subtitle {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 17px;
   color: #4a5568;
 }
@@ -98,7 +98,7 @@
 }
 
 .cs-field label {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
   color: #102030;
@@ -126,7 +126,7 @@
   border: 1.5px solid transparent;
   border-radius: 10px;
   padding: 13px 16px;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   color: #102030;
   outline: none;
@@ -178,7 +178,7 @@
 }
 
 .cs-hint {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 13px;
   color: #718096;
   margin: 2px 0 0;
@@ -191,7 +191,7 @@
   color: #ffffff;
   border: none;
   padding: 16px;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
   border-radius: 10px;
@@ -213,7 +213,7 @@
 
 /* ── Privacy note ── */
 .cs-privacy {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 13px;
   color: #718096;
   text-align: center;
@@ -222,7 +222,7 @@
 
 /* ── Feedback ── */
 .cs-feedback {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   padding: 12px 16px;
   border-radius: 8px;

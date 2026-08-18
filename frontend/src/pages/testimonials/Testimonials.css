@@ -23,14 +23,14 @@
 }
 
 .testimonials-hero-overlay h1 {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 50px;
   color: #F9C62C;
   margin: 0 0 14px;
 }
 
 .testimonials-hero-overlay p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 19px;
   opacity: 0.85;
 }
@@ -61,7 +61,7 @@
 }
 
 .tpage-quote {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 60px;
   color: #F9C62C;
   position: absolute;
@@ -72,7 +72,7 @@
 }
 
 .tpage-text {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.7;
   font-style: italic;
@@ -87,13 +87,13 @@
 }
 
 .tpage-author {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 17px;
   color: #F9C62C;
 }
 
 .tpage-position {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   opacity: 0.65;
 }

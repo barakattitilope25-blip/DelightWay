@@ -12,14 +12,14 @@
 }
 
 .gallery-header h1 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 48px;
   color: #F9C62C;
   margin-bottom: 12px;
 }
 
 .gallery-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   opacity: 0.75;
 }
@@ -83,7 +83,7 @@
   -webkit-backdrop-filter: blur(8px);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   color: #fff;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   padding: 10px 14px;
   transform: translateY(100%);

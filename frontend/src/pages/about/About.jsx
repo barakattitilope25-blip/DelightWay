@@ -9,12 +9,11 @@ import whoImg  from '../../assets/img/N.jpg';
 import imgO    from '../../assets/img/O.jpg';
 import imgH    from '../../assets/img/H.jpg';
 import imgF    from '../../assets/img/F.jpg';
-import ctaLogo from '../../assets/img/fulllogo 1.png';
 
 import p1 from '../../assets/img/Airline.png';
-import p2 from '../../assets/img/Ariel.png';
-import p3 from '../../assets/img/CARVIX.png';
-import p4 from '../../assets/img/Super system.png';
+import p2 from '../../assets/img/b2bhint-social.png';
+import p3 from '../../assets/img/xtreme.png';
+import p4 from '../../assets/img/effi.png';
 
 /* ── Scroll-reveal hook ── */
 function useReveal() {
@@ -148,9 +147,9 @@ const stats = [
 
 const partners = [
   { img: p1, name: 'NIS'       },
-  { img: p2, name: 'SON'       },
-  { img: p3, name: 'ISO'       },
-  { img: p4, name: 'Schneider' },
+  { img: p2, name: 'B2B Hint'  },
+  { img: p3, name: 'Xtreme'    },
+  { img: p4, name: 'Effi'      },
 ];
 
 export default function About() {
@@ -191,7 +190,7 @@ export default function About() {
         <div className="ap-hero-overlay" />
         <div className="ap-hero-content">
           <div className="ap-hero-glass ap-fade-up">
-            <h1>About Us</h1>
+            <h1>About <em className="script-text">Us</em></h1>
             <p className="ap-hero-tagline">Powering Innovation. Brightening lives.</p>
             <p className="ap-hero-desc">
               De-lightway Electrical is a leading provider of modern lighting and electrical
@@ -235,7 +234,7 @@ export default function About() {
         >
           <div className="ap-who-text ap-slide-left">
             <span className="ap-eyebrow">WHO WE ARE</span>
-            <h2>Delivering Excellence<br />Through Expertise</h2>
+            <h2>Delivering <em className="script-text">Excellence</em><br />Through Expertise</h2>
             <p>
               We are a team of certified professionals passionate about delivering safe, reliable,
               and innovative electrical solutions. From design and installation to maintenance and
@@ -275,7 +274,7 @@ export default function About() {
           className={`page-container ap-reveal ${partnersVisible ? 'ap-revealed' : ''}`}
         >
           <span className="ap-eyebrow center">CERTIFICATIONS &amp; PARTNERS</span>
-          <h2 className="ap-center-heading">Trusted. Certified. Reliable.</h2>
+          <h2 className="ap-center-heading">Trusted. <em className="script-text">Certified.</em> Reliable.</h2>
           <div className="ap-partners-row">
             {partners.map((p, i) => (
               <div key={i} className="ap-partner-tile">
@@ -283,20 +282,6 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ═══ 7. CTA BANNER ═══ */}
-      <section className="ap-cta-banner">
-        <div className="ap-cta-inner">
-          <div className="ap-cta-left">
-            <img src={ctaLogo} alt="De-lightway" className="ap-cta-logo" />
-            <div className="ap-cta-copy">
-              <h3>Let's build something amazing together.</h3>
-              <p>Partner with us for innovative electrical solutions.</p>
-            </div>
-          </div>
-          <Link to="/book-consultation" className="ap-cta-btn">Book Consultation</Link>
         </div>
       </section>
 

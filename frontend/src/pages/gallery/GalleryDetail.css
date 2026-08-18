@@ -13,7 +13,7 @@
   display: inline-block;
   color: #F9C62C;
   text-decoration: none;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 16px;
   margin-bottom: 20px;
   transition: opacity 0.3s ease;
@@ -24,14 +24,14 @@
 }
 
 .gallery-detail-header h1 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 42px;
   color: #F9C62C;
   margin-bottom: 12px;
 }
 
 .gallery-detail-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   opacity: 0.75;
 }
@@ -84,7 +84,7 @@
   -webkit-backdrop-filter: blur(8px);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   color: #fff;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   padding: 20px 16px 16px;
   transform: translateY(100%);
@@ -123,7 +123,7 @@
 }
 
 .lightbox-caption {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   color: rgba(255,255,255,0.7);
   margin-top: 12px;

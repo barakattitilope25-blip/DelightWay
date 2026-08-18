@@ -63,7 +63,7 @@ export default function ServicesPage() {
         <div className="sp-hero-overlay" />
         <div className="sp-hero-content">
           <span className="sp-eyebrow">OUR SERVICES</span>
-          <h1>Smart Solutions.<br />Powerful Results.</h1>
+          <h1>Smart <em className="script-text">Solutions.</em><br />Powerful Results.</h1>
           <p>We provide end-to-end electrical and lighting solutions designed to power homes, businesses, and industries with safety, efficiency, and innovation.</p>
           <Link to="/book-consultation" className="sp-hero-btn">Request a Quote →</Link>
         </div>
@@ -87,7 +87,7 @@ export default function ServicesPage() {
       <section className="sp-section sp-detail-section">
         <div className="sp-container">
           <span className="sp-eyebrow center">OUR SERVICES IN DETAIL</span>
-          <h2 className="sp-center-heading">Professional Electrical Solutions</h2>
+          <h2 className="sp-center-heading">Professional <em className="script-text">Electrical</em> Solutions</h2>
 
           {/* Row 1 — Residential Power Solutions (image left, text right) */}
           <div className="sp-detail-row">
@@ -375,22 +375,6 @@ export default function ServicesPage() {
             </div>
           </div>
           
-        </div>
-      </section>
-
-      {/* ═══ 4. CTA BANNER ═══ */}
-      <section className="sp-cta-banner">
-        <div className="sp-container sp-cta-inner">
-          <div className="sp-cta-left">
-            <div className="sp-cta-logo">
-              <div className="sp-logo-symbol"></div>
-            </div>
-            <div className="sp-cta-content">
-              <h3>Ready to Power Your Next Project?</h3>
-              <p>Partner with De-lightway Electrical for professional solutions that deliver results. Get your free consultation today.</p>
-            </div>
-          </div>
-          <Link to="/book-consultation" className="sp-cta-btn">Book Free Consultation</Link>
         </div>
       </section>
 

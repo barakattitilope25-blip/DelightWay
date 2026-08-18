@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Hero.css';
 
 // Import carousel images
@@ -14,6 +15,15 @@ const images = [imgA, imgB, imgG, imgH, imgJ, imgK, imgL];
 
 const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const navigate = useNavigate();
+
+  const handleQuoteRequest = () => {
+    navigate('/contacts');
+  };
+
+  const handleBookConsultation = () => {
+    navigate('/contacts');
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -43,8 +53,8 @@ const Hero = () => {
           <h1>Powering Innovation.<br />Brightening Spaces.</h1>
           <p>Modern lighting & power solutions for homes,<br />offices, and industry.</p>
           <div className="hero-btns">
-            <button className="hero-btn">Request a Quote</button>
-            <button className="hero-btn secondary">Book Consultation</button>
+            <button className="hero-btn" onClick={handleQuoteRequest}>Request a Quote</button>
+            <button className="hero-btn secondary" onClick={handleBookConsultation}>Book Consultation</button>
           </div>
         </div>
       </div>

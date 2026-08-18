@@ -10,7 +10,7 @@
 
 .project-eyebrow {
   display: block;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -19,7 +19,7 @@
 }
 
 .project-cards-header h2 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 40px;
   color: var(--text-color);
   margin: 0 0 16px;
@@ -27,7 +27,7 @@
 }
 
 .project-cards-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   opacity: 0.75;
   margin: 0;
@@ -93,7 +93,7 @@
 }
 
 .project-card-content h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 22px;
   color: #ffffff;
   margin: 0 0 8px;
@@ -101,7 +101,7 @@
 }
 
 .project-card-content p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 16px;
   color: #F9C62C;
   margin: 0 0 12px;
@@ -129,7 +129,7 @@
   color: #F9C62C;
   border: 2px solid #F9C62C;
   padding: 16px 32px;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: bold;
   border-radius: 8px;

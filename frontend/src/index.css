@@ -1,9 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Primary requested fonts */
+@import url('https://fonts.cdnfonts.com/css/galano-grotesque');
+@import url('https://fonts.cdnfonts.com/css/swarsh-daisy');
+
+/* Fallback Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+/* Font variables with proper hierarchy */
 :root {
   --bg-color: #102030;
   --text-color: #ffffff;
   --nav-bg: #102030;
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Galano Grotesque', 'Work Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Galano Grotesque', 'Work Sans', 'Inter', system-ui, sans-serif;
+  --font-script: 'Swarsh Daisy', 'Dancing Script', cursive;
   
   font-family: var(--font-body);
   line-height: 1.5;
@@ -64,6 +76,59 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Global Font Classes */
+.font-normal {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.font-normal-bold {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: normal;
+}
+
+/* Typography Updates - Apply to all pages */
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+  font-family: var(--font-heading);
+}
+
+body p,
+body span,
+body div,
+body a,
+body button,
+body input,
+body textarea,
+body select,
+body label {
+  font-family: var(--font-body);
+}
+
+/* Script font for emphasis and decorative text */
+body .emphasis,
+body .decorative,
+body .script-text {
+  font-family: var(--font-script);
+  font-style: italic;
+}
+
+/* Preserve specific About page section fonts */
+.ap-mv-section .ap-mv-heading,
+.ap-mv-section .ap-mv-subtext {
+  font-family: inherit !important;
 }
 
 @media (prefers-color-scheme: light) {

@@ -115,7 +115,7 @@ const ContactSection = () => {
                     id="cs-whatsapp"
                     type="tel"
                     name="whatsapp"
-                    placeholder="0903 642 2522"
+                    placeholder="0903 228 4400"
                     value={formData.whatsapp}
                     onChange={handleChange}
                     autoComplete="tel"

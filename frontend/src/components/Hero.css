@@ -68,14 +68,15 @@
 }
 
 .hero-content h1 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script);
+  font-style: italic;
   font-size: 70px;
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
 
 .hero-content p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 23px;
   margin-bottom: 2rem;
   opacity: 0.9;
@@ -141,9 +142,9 @@
   color: #102030;
   border: 2px solid #F9C62C;
   padding: 0.5rem 1.2rem; /* Further reduced from 0.7rem 1.5rem */
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 24px;
-  font-weight: 400; /* Regular weight */
+  font-weight: 600; /* Bold weight */
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.3s ease;

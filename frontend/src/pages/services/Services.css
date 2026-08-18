@@ -21,8 +21,9 @@
 /* ── shared ── */
 .sp-eyebrow {
   display: block;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-body);
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #F9C62C;
@@ -31,8 +32,9 @@
 .sp-eyebrow.center { text-align: center; }
 
 .sp-center-heading {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-heading);
   font-size: 36px;
+  font-weight: 700;
   color: #102030;
   text-align: center;
   margin: 0 0 12px;
@@ -113,7 +115,8 @@
 }
 
 .sp-hero-content h1 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script);
+  font-style: italic;
   font-size: 58px;
   line-height: 1.1;
   color: #ffffff;
@@ -125,7 +128,7 @@
 }
 
 .sp-hero-content p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.75;
   color: rgba(255,255,255,0.82);
@@ -136,9 +139,9 @@
   display: inline-block;
   background: #F9C62C;
   color: #102030;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   padding: 13px 28px;
   border-radius: 8px;
   text-decoration: none;
@@ -237,7 +240,7 @@
 }
 
 .sp-card-body h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 15px;
   color: #102030;
   margin: 0 0 8px;
@@ -245,7 +248,7 @@
 }
 
 .sp-card-body p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.6;
   opacity: 0.75;
@@ -258,7 +261,7 @@
 }
 
 .sp-card-features h4 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 12px;
   color: #F9C62C;
   text-transform: uppercase;
@@ -273,7 +276,7 @@
 }
 
 .sp-card-features li {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 11px;
   line-height: 1.4;
   color: #102030;
@@ -355,7 +358,7 @@
 }
 
 .sp-detail-text h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 42px;
   line-height: 1.2;
   color: #102030;
@@ -367,7 +370,7 @@
 }
 
 .sp-detail-desc {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.7;
   color: #4a5568;
@@ -395,7 +398,7 @@
 }
 
 .sp-feature-item h4 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 16px;
   color: #102030;
   margin: 0 0 8px;
@@ -403,7 +406,7 @@
 }
 
 .sp-feature-item span {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   color: #718096;
   line-height: 1.5;
@@ -480,7 +483,7 @@
 }
 
 .sp-why-text h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 42px;
   line-height: 1.2;
   color: #102030;
@@ -492,7 +495,7 @@
 }
 
 .sp-why-text p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.7;
   color: #4a5568;
@@ -524,7 +527,7 @@
 }
 
 .sp-advantage-number {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 24px;
   font-weight: bold;
   color: #F9C62C;
@@ -540,7 +543,7 @@
 }
 
 .sp-advantage-content h4 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 18px;
   color: #102030;
   margin: 0 0 8px;
@@ -548,7 +551,7 @@
 }
 
 .sp-advantage-content span {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   color: #718096;
   line-height: 1.5;
@@ -584,7 +587,7 @@
 }
 
 .sp-process-header h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 42px;
   line-height: 1.2;
   color: #102030;
@@ -596,7 +599,7 @@
 }
 
 .sp-process-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.7;
   color: #4a5568;
@@ -640,7 +643,7 @@
 }
 
 .sp-step-number {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 24px;
   font-weight: bold;
   color: #ffffff;
@@ -666,7 +669,7 @@
 }
 
 .sp-step-content h4 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 18px;
   color: #102030;
   margin: 0 0 12px;
@@ -674,7 +677,7 @@
 }
 
 .sp-step-content p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   color: #718096;
   line-height: 1.6;
@@ -763,7 +766,7 @@
 }
 
 .sp-why-list li {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 15px;
   opacity: 0.88;
   display: flex;
@@ -814,14 +817,14 @@
 }
 
 .sp-process-step h4 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 16px;
   color: #F9C62C;
   margin: 0;
 }
 
 .sp-process-step p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.6;
   opacity: 0.75;
@@ -885,7 +888,7 @@
 }
 
 .sp-cta-content h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 28px;
   color: #ffffff;
   margin: 0 0 8px;
@@ -893,7 +896,7 @@
 }
 
 .sp-cta-content p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 16px;
   color: rgba(255, 255, 255, 0.8);
   margin: 0;
@@ -904,7 +907,7 @@
   background: #F9C62C;
   color: #102030;
   padding: 16px 32px;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 16px;
   font-weight: bold;
   border-radius: 12px;

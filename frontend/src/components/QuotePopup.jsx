@@ -46,11 +46,11 @@ const QuotePopup = () => {
       </div>
 
       <div className="qp-right">
-        <a href="tel:09036422522" className="qp-phone-btn">
+        <a href="tel:09032284400" className="qp-phone-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
-          0903 642 2522
+          0903 228 4400
         </a>
         <p className="qp-note">*Certified electricians, quick response.</p>
       </div>

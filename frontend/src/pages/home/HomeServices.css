@@ -16,7 +16,7 @@
 
 .services-eyebrow {
   display: inline-block;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 14px;
   letter-spacing: 3px;
   color: #F9C62C;
@@ -29,7 +29,7 @@
 }
 
 .services-header h2 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 46px;
   margin-bottom: 16px;
   color: #102030;
@@ -39,7 +39,7 @@
 }
 
 .services-header p {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 20px;
   line-height: 1.6;
   color: rgba(16, 32, 48, 0.75);
@@ -199,7 +199,7 @@
 }
 
 .card-text h3 {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 36px;
   color: #ffffff;
   margin: 0;
@@ -208,7 +208,7 @@
 }
 
 .card-desc {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
@@ -227,7 +227,7 @@
   letter-spacing: 2px;
   color: #F9C62C;
   margin: 0 0 15px 0;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   text-align: left;
 }
 
@@ -246,7 +246,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
 }
 
 .feature-icon {
@@ -267,7 +267,7 @@
   color: #0f1117;
   padding: 14px 28px;
   border-radius: 10px;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 16px;
   font-weight: bold;
   text-decoration: none;
@@ -292,7 +292,7 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   padding: 12px 26px;
   border-radius: 10px;
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 16px;
   text-decoration: none;
   transition: all 0.3s ease;

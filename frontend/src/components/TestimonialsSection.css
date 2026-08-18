@@ -5,7 +5,7 @@
 }
 
 .testimonials-section .section-title {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
 }
 
 .testimonials-content {
@@ -49,7 +49,7 @@
 }
 
 .quote-icon {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 60px;
   color: #F9C62C;
   position: absolute;
@@ -59,7 +59,7 @@
 }
 
 .testimonial-text {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.6;
   margin-bottom: 20px;
@@ -74,13 +74,13 @@
 }
 
 .author-name {
-  font-family: 'Salsa', cursive;
+  font-family: var(--font-script); font-style: italic;
   font-size: 18px;
   color: #F9C62C;
 }
 
 .author-position {
-  font-family: 'Sahitya', serif;
+  font-family: var(--font-body);
   font-size: 14px;
   opacity: 0.7;
 }

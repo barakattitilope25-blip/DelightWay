@@ -24,24 +24,78 @@ const BookConsultation = () => {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+    
+    // Validate required fields
+    if (!formData.name || !formData.phone) {
+      setStatus('error');
+      setLoading(false);
+      return;
+    }
+    
+    // Create WhatsApp message
+    const whatsappMessage = `🔌 CONSULTATION BOOKING REQUEST
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CLIENT DETAILS
+• Name: ${formData.name}
+• Phone: ${formData.phone}
+• Email: ${formData.email || 'Not provided'}
+
+CONSULTATION REQUIREMENTS
+• Service Type: ${formData.service || 'General electrical consultation'}
+• Preferred Date: ${formData.date || 'Flexible scheduling'}
+
+PROJECT DETAILS
+${formData.message || 'No additional specifications provided'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 Request Type: Free Site Consultation & Assessment
+⏰ Submitted: ${new Date().toLocaleDateString('en-US', { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })}
+
+Ready to schedule this consultation at your convenience!`;
+
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const whatsappURL = `https://wa.me/2349032284400?text=${encodedMessage}`;
+
+    // Always show success and redirect to WhatsApp
+    setStatus('success');
+    setFormData({
+      name: '', 
+      email: '', 
+      phone: '', 
+      service: '', 
+      date: '', 
+      message: ''
+    });
+    
+    // Try to save to backend (optional - won't affect user experience if it fails)
     try {
       const apiBaseUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
-      const res = await fetch(`${apiBaseUrl}/api/consultation`, {
+      await fetch(`${apiBaseUrl}/api/consultation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (res.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', phone: '', service: '', date: '', message: '' });
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      // Backend save failed, but we don't show error to user since WhatsApp redirect still works
+      console.log('Backend save failed:', error);
     }
+    
+    // Redirect to WhatsApp after a short delay
+    setTimeout(() => {
+      window.open(whatsappURL, '_blank');
+    }, 1500);
+    
+    setLoading(false);
   };
 
   return (
@@ -49,7 +103,7 @@ const BookConsultation = () => {
 
       {/* Header */}
       <section className="book-header">
-        <h1>Book a Consultation</h1>
+        <h1>Book a <em className="script-text">Consultation</em></h1>
         <p>Tell us about your project and we'll schedule a free consultation at your convenience.</p>
       </section>
 
@@ -86,7 +140,7 @@ const BookConsultation = () => {
               </div>
               <div className="book-form-group">
                 <label htmlFor="b-phone">Phone Number</label>
-                <input id="b-phone" type="tel" name="phone" placeholder="+233 00 000 0000"
+                <input id="b-phone" type="tel" name="phone" placeholder="0903 228 4400"
                   value={formData.phone} onChange={handleChange} autoComplete="tel" />
               </div>
             </div>
@@ -117,7 +171,7 @@ const BookConsultation = () => {
                 value={formData.message} onChange={handleChange} rows={5} />
             </div>
 
-            {status === 'success' && <p className="book-feedback success">✓ Booking received! We'll confirm your appointment shortly.</p>}
+            {status === 'success' && <p className="book-feedback success">✓ Consultation request sent! Redirecting you to WhatsApp...</p>}
             {status === 'error' && <p className="book-feedback error">✗ Something went wrong. Please try again.</p>}
 
             <button type="submit" className="book-submit-btn" disabled={loading}>

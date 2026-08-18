@@ -42,33 +42,80 @@ const Contacts = () => {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+    
+    // Validate required fields
+    if (!formData.name || !formData.whatsapp) {
+      setStatus('error');
+      setLoading(false);
+      return;
+    }
+    
+    // Create WhatsApp message
+    const whatsappMessage = `🔌 ELECTRICAL SERVICE REQUEST
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CLIENT DETAILS
+• Name: ${formData.name}
+• WhatsApp: ${formData.whatsapp}
+• Location: ${formData.location || 'Not specified'}
+
+SERVICE REQUIREMENTS
+• Service Type: ${formData.service || 'General electrical service'}
+• Preferred Time: ${formData.installationTime || 'Flexible scheduling'}
+
+PROJECT DETAILS
+${formData.details || 'No additional specifications provided'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 Request Type: Free Consultation & Quote
+⏰ Submitted: ${new Date().toLocaleDateString('en-US', { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })}
+
+Looking forward to discussing this project with your team!`;
+
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const whatsappURL = `https://wa.me/2349032284400?text=${encodedMessage}`;
+
+    // Always show success and redirect to WhatsApp
+    setStatus('success');
+    setFormData({
+      name: '',
+      whatsapp: '',
+      service: '',
+      location: '',
+      installationTime: '',
+      details: '',
+    });
+    
+    // Try to save to backend (optional - won't affect user experience if it fails)
     try {
       const apiBaseUrl =
         import.meta.env.VITE_API_URL ||
         (import.meta.env.DEV ? 'http://localhost:5000' : '');
-      const res = await fetch(`${apiBaseUrl}/api/contact`, {
+      await fetch(`${apiBaseUrl}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (res.ok) {
-        setStatus('success');
-        setFormData({
-          name: '',
-          whatsapp: '',
-          service: '',
-          location: '',
-          installationTime: '',
-          details: '',
-        });
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      // Backend save failed, but we don't show error to user since WhatsApp redirect still works
+      console.log('Backend save failed:', error);
     }
+    
+    // Redirect to WhatsApp after a short delay
+    setTimeout(() => {
+      window.open(whatsappURL, '_blank');
+    }, 1500);
+    
+    setLoading(false);
   };
 
   return (
@@ -78,7 +125,7 @@ const Contacts = () => {
       <section className="contacts-body">
         <div className="page-container">
           <div className="cs-heading-wrap">
-            <h2 className="cs-title">Ready to power up your next project</h2>
+            <h2 className="cs-title">Ready to <em className="script-text">power up</em> your next project</h2>
             <p className="cs-subtitle">
               Fill in your details below and our team will reach out within 24 hours.
             </p>
@@ -119,7 +166,7 @@ const Contacts = () => {
                       id="cs-whatsapp"
                       type="tel"
                       name="whatsapp"
-                      placeholder="0903 642 2522"
+                      placeholder="0903 228 4400"
                       value={formData.whatsapp}
                       onChange={handleChange}
                       autoComplete="tel"
@@ -190,7 +237,7 @@ const Contacts = () => {
               </div>
 
               {status === 'success' && (
-                <p className="cs-feedback success">✓ Request sent! We'll be in touch shortly.</p>
+                <p className="cs-feedback success">✓ Request sent! Redirecting you to WhatsApp...</p>
               )}
               {status === 'error' && (
                 <p className="cs-feedback error">✗ Something went wrong. Please try again.</p>

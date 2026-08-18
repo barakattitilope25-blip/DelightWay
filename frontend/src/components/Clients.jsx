@@ -1,16 +1,16 @@
 import React from 'react';
 import './Clients.css';
 import airlineLogo from '../assets/img/Airline.png';
-import arielLogo from '../assets/img/Ariel.png';
-import carvixLogo from '../assets/img/CARVIX.png';
-import superSystemLogo from '../assets/img/Super system.png';
+import arielLogo from '../assets/img/b2bhint-social.png';
+import carvixLogo from '../assets/img/xtreme.png';
+import superSystemLogo from '../assets/img/effi.png';
 
 const Clients = () => {
   const clientsList = [
     { name: 'Airline', logo: airlineLogo },
-    { name: 'Ariel', logo: arielLogo },
-    { name: 'Carvix', logo: carvixLogo },
-    { name: 'Super System', logo: superSystemLogo },
+    { name: 'B2B Hint', logo: arielLogo },
+    { name: 'Xtreme', logo: carvixLogo },
+    { name: 'Effi', logo: superSystemLogo },
   ];
 
   // Duplicate the list so the marquee loops seamlessly

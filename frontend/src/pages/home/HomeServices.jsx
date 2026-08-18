@@ -125,7 +125,7 @@ const HomeServices = () => {
         {/* Intro Header */}
         <div className="services-header">
           <span className="services-eyebrow">OUR EXPERTISE</span>
-          <h2>Our Core Electrical Services</h2>
+          <h2>Our Core <em className="script-text">Electrical</em> Services</h2>
           <p>
             De-lightway Electrical delivers end-to-end power and lighting solutions.
             Explore each of our specialized service divisions.
@@ -185,7 +185,7 @@ const HomeServices = () => {
                         </div>
 
                         <div className="card-actions">
-                          <Link to="/book-consultation" className="card-btn-primary">
+                          <Link to="/contacts" className="card-btn-primary">
                             Request Service →
                           </Link>
                           <Link to="/services" className="card-btn-secondary">
